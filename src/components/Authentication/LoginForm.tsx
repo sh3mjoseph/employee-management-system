@@ -16,7 +16,7 @@ export default function LoginForm() {
     const { signIn } = useAuth()
     const [values, setValues] = useState<LoginValues>({ email: '', password: '' })
     const [showPassword, setShowPassword] = useState(false)
-    const [error, setErroror] = useState('')
+    const [error, setError] = useState('')
     const [submitting, setSubmitting] = useState(false)
 
     const handleChange = (name: keyof LoginValues, value: string) => {
