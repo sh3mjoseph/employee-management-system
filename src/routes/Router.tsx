@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import ProtectedLayout from '@/components/Layout/ProtectedLayout'
 import { AuthProvider, useAuth } from '@/context/AuthContext'
 import Login from '@/pages/Authentication/Login'
@@ -12,6 +12,12 @@ function LoginRoute() {
     return <Login />
 }
 
+function AdminRoute() {
+    const { isAdmin, loading } = useAuth()
+    if (loading) return null
+    return isAdmin ? <Outlet /> : <Navigate to='/dashboard' replace />
+}
+
 export default function Router() {
     return (
         <AuthProvider>
@@ -22,7 +28,9 @@ export default function Router() {
                     <Route element={<ProtectedLayout />}>
                         <Route path='/dashboard' element={<Dashboard />} />
                         <Route path='/employees' element={<Employees />} />
-                        <Route path='/users' element={<Users />} />
+                        <Route element={<AdminRoute />}>
+                            <Route path='/users' element={<Users />} />
+                        </Route>
                     </Route>
                     <Route path='*' element={<Navigate to='/dashboard' replace />} />
                 </Routes>
