@@ -1,6 +1,7 @@
 import { Box, Button, Flex, HStack } from '@chakra-ui/react'
 import { BiLogOut } from 'react-icons/bi'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '@/context/AuthContext'
 
 const NAV_ITEMS = [
     { label: 'Dashboard', path: '/dashboard' },
@@ -11,6 +12,12 @@ const NAV_ITEMS = [
 export default function Header() {
     const navigate = useNavigate()
     const { pathname } = useLocation()
+    const { signOut } = useAuth()
+
+    const handleLogout = async () => {
+        await signOut()
+        navigate('/login', { replace: true })
+    }
 
     return (
         <Box as='header' w='100%' h='3rem' zIndex='1' boxShadow='sm' px={{ base: 3, md: 6 }}>
@@ -25,7 +32,7 @@ export default function Header() {
                         )
                     })}
                 </Flex>
-                <Button size='sm' variant='subtle' colorPalette='red'>Log out <BiLogOut/></Button>
+                <Button size='sm' variant='subtle' colorPalette='red' onClick={handleLogout}>Log out <BiLogOut /></Button>
             </HStack>
         </Box>
     )

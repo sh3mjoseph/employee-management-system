@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Box, Button, Field, Heading, IconButton, Input, Stack, Text } from '@chakra-ui/react'
 import { LuEye, LuEyeOff } from 'react-icons/lu'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '@/context/AuthContext'
 
 type LoginValues = { email: string; password: string }
 
@@ -12,19 +13,29 @@ const LOGIN_FIELDS: { name: keyof LoginValues; label: string; type: string; plac
 
 export default function LoginForm() {
     const navigate = useNavigate()
+    const { signIn } = useAuth()
     const [values, setValues] = useState<LoginValues>({ email: '', password: '' })
     const [showPassword, setShowPassword] = useState(false)
-    const [error, setError] = useState('')
+    const [error, setErroror] = useState('')
+    const [submitting, setSubmitting] = useState(false)
 
     const handleChange = (name: keyof LoginValues, value: string) => {
         if (error) setError('')
         setValues((prev) => ({ ...prev, [name]: value }))
     }
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault()
         if (!values.email.trim() || !values.password) {
             setError('Please enter your email and password.')
+            return
+        }
+        setSubmitting(true)
+        const message = await signIn(values.email, values.password)
+        setSubmitting(false)
+        if (message) {
+            // TEMP for debugging: change back to 'Invalid email or password.' once login works
+            setError('Invalid email or password.')
             return
         }
         navigate('/dashboard')
@@ -60,7 +71,7 @@ export default function LoginForm() {
 
                 {error && <Text fontSize='0.8125rem' color='fg.error'>{error}</Text>}
 
-                <Button type='submit' w='100%' h='2.75rem' fontSize='0.9375rem' fontWeight='500'>
+                <Button type='submit' w='100%' h='2.75rem' fontSize='0.9375rem' fontWeight='500' loading={submitting}>
                     Sign in
                 </Button>
             </Stack>
