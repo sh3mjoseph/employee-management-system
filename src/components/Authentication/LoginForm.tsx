@@ -33,8 +33,7 @@ export default function LoginForm() {
         setSubmitting(true)
         const message = await signIn(values.email, values.password)
         setSubmitting(false)
-        if (message) {
-            // TEMP for debugging: change back to 'Invalid email or password.' once login works
+        if (message) {     
             setError('Invalid email or password.')
             return
         }
