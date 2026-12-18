@@ -1,3 +1,5 @@
+Deployment Link: https://employee-management-system-7u2c.onrender.com
+
 # Group Members: Ashley Taroy, Rubelyn Danlag, Annamarie Yabut, Christine Jane Taclas, and Shem Joseph Avenido - Employee Management System (Template)
 A starter template built with **React**, **TypeScript**, **Vite**, **Chakra UI v3**, **React Router DOM**, and **Supabase** (`@/*` path alias preconfigured).
 ---
