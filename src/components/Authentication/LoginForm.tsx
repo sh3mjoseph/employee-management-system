@@ -34,7 +34,7 @@ export default function LoginForm() {
         const message = await signIn(values.email, values.password)
         setSubmitting(false)
         if (message) {     
-            setError('Invalid email or password.')
+            setError(message)
             return
         }
         navigate('/dashboard')
